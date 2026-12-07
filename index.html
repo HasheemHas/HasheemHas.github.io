@@ -16,17 +16,31 @@
   --bg:#ffffff; --soft:#f5f6f8; --ink:#14181f; --mute:#5a6370; --line:#e4e7ec; --accent:#2446d6; --accent-dark:#1b36a8;
   --font:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,sans-serif;
   --body-ink:#2c333d; --on-accent:#ffffff; --tile:#ffffff; --hdr:rgba(255,255,255,.92);
+  --arch-n:#f5f6f8; --arch-ns:#d4dce8; --arch-n2:#eef2ff; --arch-n2s:#b9c7f8;
+  --arch-ctop:#f7f9ff; --arch-cbot:#ebf0ff; --arch-div:#c7d4fb;
+  --arch-cb0:#5c7cfa; --arch-cb1:#2446d6; --arch-cb2:#1b36a8;
+  --arch-wa0:#b8c4db; --arch-wc1:#9aa8c4;
   color-scheme:light;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0f1218; --soft:#171b23; --ink:#eef1f6; --mute:#9aa4b2; --line:#272d39; --accent:#8aa2ff; --accent-dark:#b0c0ff;
-    --body-ink:#cfd5df; --on-accent:#0b1020; --tile:#eef1f6; --hdr:rgba(15,18,24,.92); color-scheme:dark;
+    --body-ink:#cfd5df; --on-accent:#0b1020; --tile:#eef1f6; --hdr:rgba(15,18,24,.92);
+    --arch-n:#161b26; --arch-ns:#2b3448; --arch-n2:#1a2234; --arch-n2s:#3b4b75;
+    --arch-ctop:#1c2438; --arch-cbot:#121724; --arch-div:#2e3b5c;
+    --arch-cb0:#b0c0ff; --arch-cb1:#8aa2ff; --arch-cb2:#5c7cfa;
+    --arch-wa0:#374463; --arch-wc1:#44547a;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1218; --soft:#171b23; --ink:#eef1f6; --mute:#9aa4b2; --line:#272d39; --accent:#8aa2ff; --accent-dark:#b0c0ff;
-  --body-ink:#cfd5df; --on-accent:#0b1020; --tile:#eef1f6; --hdr:rgba(15,18,24,.92); color-scheme:dark;
+  --body-ink:#cfd5df; --on-accent:#0b1020; --tile:#eef1f6; --hdr:rgba(15,18,24,.92);
+  --arch-n:#161b26; --arch-ns:#2b3448; --arch-n2:#1a2234; --arch-n2s:#3b4b75;
+  --arch-ctop:#1c2438; --arch-cbot:#121724; --arch-div:#2e3b5c;
+  --arch-cb0:#b0c0ff; --arch-cb1:#8aa2ff; --arch-cb2:#5c7cfa;
+  --arch-wa0:#374463; --arch-wc1:#44547a;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg);min-height:100%;width:100%;overflow-x:hidden}
@@ -104,12 +118,35 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .pgrid .proj.wide{grid-column:1/-1}
 .pgrid .proj .go{margin-top:auto;padding-top:.8rem}
 @media(max-width:800px){.pgrid{grid-template-columns:1fr}}
-.flow{width:100%;height:auto;margin:1rem 0 .2rem;display:block}
-.flow .n{fill:var(--soft);stroke:var(--line)}
-.flow .nt{fill:var(--ink);font:700 13px var(--font)}
-.flow .ns{fill:var(--mute);font:500 11px var(--font)}
-.flow .ar{stroke:var(--accent);stroke-width:2;fill:none}
-.flow .ah{fill:var(--accent)}
+.arch{width:100%;height:auto;margin:1rem 0 .2rem;display:block;border-radius:14px;border:1px solid var(--line)}
+.arch-bg{fill:var(--bg)}
+.arch-h{font:700 13px var(--font);letter-spacing:1.5px;fill:var(--accent);text-anchor:middle}
+.arch-n1,.arch-n4{fill:var(--arch-n);stroke:var(--arch-ns);stroke-width:1.2}
+.arch-n2{fill:var(--arch-n2);stroke:var(--arch-n2s);stroke-width:1.2}
+.arch-t{font:600 13px var(--font);fill:var(--ink);text-anchor:middle}
+.arch-s{font:400 11px var(--font);fill:var(--accent);text-anchor:middle}
+.arch-s4{font:400 11px var(--font);fill:var(--mute);text-anchor:middle}
+.arch-w{fill:none;stroke-width:1.5}
+.arch-ct{font:700 15px var(--font);fill:var(--accent-dark);text-anchor:middle}
+.arch-cl{font:600 12px var(--font);fill:var(--body-ink);text-anchor:middle}
+.arch-ca{font:600 12px var(--font);fill:var(--accent);text-anchor:middle}
+.arch-foot{font:400 11px var(--font);fill:var(--mute);text-anchor:middle}
+.arch-glow{fill:var(--accent)}
+.arch-div{stroke:var(--arch-div);stroke-width:1}
+.arch-d1{fill:var(--accent)}
+.arch-d2{fill:var(--accent-dark)}
+.arch-cb0{stop-color:var(--arch-cb0)}
+.arch-cb1{stop-color:var(--arch-cb1)}
+.arch-cb2{stop-color:var(--arch-cb2)}
+.arch-cf0{stop-color:var(--arch-ctop)}
+.arch-cf1{stop-color:var(--arch-cbot)}
+.arch-wa0{stop-color:var(--arch-wa0)}
+.arch-wa1{stop-color:var(--accent)}
+.arch-wb0{stop-color:var(--accent)}
+.arch-wb1{stop-color:var(--accent-dark)}
+.arch-wc0{stop-color:var(--accent-dark)}
+.arch-wc1{stop-color:var(--arch-wc1)}
+.arch-hl{stop-color:var(--accent)}
 
 .sk{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .sk:last-child{border-bottom:0}
@@ -244,13 +281,73 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
         <li>Pulls matching runbooks and past incidents via a RAG pipeline.</li>
         <li>Summarizes root cause with Vertex AI and posts it to the on-call Slack channel.</li>
       </ul>
-      <svg class="flow" viewBox="0 0 720 100" role="img" aria-label="Alertmanager to RAG context to Vertex AI to Slack">
-        <defs><marker id="h" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8z"/></marker></defs>
-        <rect class="n" x="4" y="15" width="150" height="70" rx="10"/><text class="nt" x="79" y="47" text-anchor="middle">Alertmanager</text><text class="ns" x="79" y="65" text-anchor="middle">GKE, Cloud SQL alerts</text>
-        <rect class="n" x="204" y="15" width="150" height="70" rx="10"/><text class="nt" x="279" y="47" text-anchor="middle">RAG context</text><text class="ns" x="279" y="65" text-anchor="middle">runbooks, past incidents</text>
-        <rect class="n" x="404" y="15" width="150" height="70" rx="10"/><text class="nt" x="479" y="47" text-anchor="middle">Vertex AI</text><text class="ns" x="479" y="65" text-anchor="middle">root cause summary</text>
-        <rect class="n" x="604" y="15" width="112" height="70" rx="10"/><text class="nt" x="660" y="47" text-anchor="middle">Slack</text><text class="ns" x="660" y="65" text-anchor="middle">on-call channel</text>
-        <path class="ar" d="M156,50 H200" marker-end="url(#h)"/><path class="ar" d="M356,50 H400" marker-end="url(#h)"/><path class="ar" d="M556,50 H600" marker-end="url(#h)"/>
+      <svg class="arch" viewBox="0 0 1220 340" role="img" aria-label="AIOps alert intelligence architecture: GKE and Cloud SQL alerts flow through Alertmanager to a RAG and Vertex AI engine, posting root cause summaries to Slack">
+        <defs>
+          <linearGradient id="aiops-coreBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="arch-cb0"/><stop offset="50%" class="arch-cb1"/><stop offset="100%" class="arch-cb2"/></linearGradient>
+          <linearGradient id="aiops-coreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="arch-cf0"/><stop offset="100%" class="arch-cf1"/></linearGradient>
+          <filter id="aiops-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="aiops-wireA" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="340" y2="0"><stop offset="0%" class="arch-wa0"/><stop offset="100%" class="arch-wa1"/></linearGradient>
+          <linearGradient id="aiops-wireB" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="650" y2="0"><stop offset="0%" class="arch-wb0"/><stop offset="100%" class="arch-wb1"/></linearGradient>
+          <linearGradient id="aiops-wireC" gradientUnits="userSpaceOnUse" x1="910" y1="0" x2="1000" y2="0"><stop offset="0%" class="arch-wc0"/><stop offset="100%" class="arch-wc1"/></linearGradient>
+          <linearGradient id="aiops-headLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="arch-hl" stop-opacity="0"/><stop offset="50%" class="arch-hl"/><stop offset="100%" class="arch-hl" stop-opacity="0"/></linearGradient>
+          <filter id="aiops-dotGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect class="arch-bg" width="1220" height="340" rx="14"/>
+        <rect x="160" y="0" width="900" height="2" fill="url(#aiops-headLine)"/>
+        <text class="arch-h" x="145" y="46">ALERTS</text>
+        <text class="arch-h" x="450" y="46">ROUTING</text>
+        <text class="arch-h" x="780" y="46">CORE ENGINE</text>
+        <text class="arch-h" x="1090" y="46">RESPONSE</text>
+        <path id="aiops-p1" class="arch-w" stroke="url(#aiops-wireA)" d="M250 116 C295 116, 295 168, 340 168"/>
+        <path id="aiops-p2" class="arch-w" stroke="url(#aiops-wireA)" d="M250 220 C295 220, 295 168, 340 168"/>
+        <path id="aiops-q1" class="arch-w" stroke="url(#aiops-wireB)" d="M560 168 C605 168, 605 170, 650 170"/>
+        <path id="aiops-r1" class="arch-w" stroke="url(#aiops-wireC)" d="M910 150 C955 150, 955 122, 1000 122"/>
+        <path id="aiops-r2" class="arch-w" stroke="url(#aiops-wireC)" d="M910 190 C955 190, 955 214, 1000 214"/>
+        <g>
+          <rect class="arch-n1" x="40" y="88" width="210" height="56" rx="10"/>
+          <text class="arch-t" x="145" y="112">☸️ GKE Clusters</text>
+          <text class="arch-s" x="145" y="130">Pods · Workloads</text>
+          <rect class="arch-n1" x="40" y="192" width="210" height="56" rx="10"/>
+          <text class="arch-t" x="145" y="216">🗄️ Cloud SQL</text>
+          <text class="arch-s" x="145" y="234">Database alerts</text>
+        </g>
+        <g>
+          <rect class="arch-n2" x="340" y="136" width="220" height="64" rx="10"/>
+          <text class="arch-t" x="450" y="164">🔔 Alertmanager</text>
+          <text class="arch-s" x="450" y="183">Routing · Webhooks</text>
+          <text class="arch-foot" x="450" y="230">Real-time alert ingestion</text>
+        </g>
+        <rect class="arch-glow" x="650" y="76" width="260" height="188" rx="16" opacity="0.2" filter="url(#aiops-glow)"><animate attributeName="opacity" values="0.10;0.28;0.10" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="650" y="76" width="260" height="188" rx="16" fill="url(#aiops-coreFill)" stroke="url(#aiops-coreBorder)" stroke-width="2"/>
+        <text class="arch-ct" x="780" y="112">🧠 RAG + Vertex AI</text>
+        <line class="arch-div" x1="680" y1="126" x2="880" y2="126"/>
+        <text class="arch-cl" x="780" y="154">Runbook Retrieval</text>
+        <text class="arch-cl" x="780" y="177">Past Incident Context</text>
+        <text class="arch-cl" x="780" y="200">Root Cause Summary</text>
+        <text class="arch-ca" x="780" y="230">AIOps Investigation Pipeline</text>
+        <circle class="arch-d1" cx="650" cy="170" r="4"/>
+        <circle class="arch-d2" cx="910" cy="170" r="4"/>
+        <circle class="arch-d1" cx="780" cy="249" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <g>
+          <rect class="arch-n4" x="1000" y="94" width="180" height="56" rx="10"/>
+          <text class="arch-t" x="1090" y="118">💬 Slack</text>
+          <text class="arch-s4" x="1090" y="136">On-call channel</text>
+          <rect class="arch-n4" x="1000" y="186" width="180" height="56" rx="10"/>
+          <text class="arch-t" x="1090" y="210">🧑‍💻 On-Call</text>
+          <text class="arch-s4" x="1090" y="228">Root cause triage</text>
+        </g>
+        <g filter="url(#aiops-dotGlow)">
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.0s" repeatCount="indefinite"><mpath href="#aiops-p1"/></animateMotion></circle>
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#aiops-p2"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#aiops-q1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite"><mpath href="#aiops-r1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="3.0s" begin="1.8s" repeatCount="indefinite"><mpath href="#aiops-r2"/></animateMotion></circle>
+        </g>
+        <g filter="url(#aiops-dotGlow)">
+          <circle class="arch-d2" cx="295" cy="70" r="2.5"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d1" cx="605" cy="126" r="3"><animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d2" cx="955" cy="238" r="2.5"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.6s" begin="0.6s" repeatCount="indefinite"/></circle>
+        </g>
       </svg>
       <div class="res">40% less incident investigation time</div>
     </div>
@@ -262,6 +359,90 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
         <li>Agent runtime built on the Model Context Protocol and a RAG pipeline with hybrid search over uploaded documents.</li>
         <li>Deployed with Docker, Helm/Kubernetes and Render, with GitHub Actions CI/CD running pytest, Playwright, CodeQL and Trivy.</li>
       </ul>
+      <svg class="arch" viewBox="0 0 1220 500" role="img" aria-label="Dabba AI architecture: clients, API layer, agent core engine, and models, tools and storage">
+        <defs>
+          <linearGradient id="dabba-coreBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="arch-cb0"/><stop offset="50%" class="arch-cb1"/><stop offset="100%" class="arch-cb2"/></linearGradient>
+          <linearGradient id="dabba-coreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="arch-cf0"/><stop offset="100%" class="arch-cf1"/></linearGradient>
+          <filter id="dabba-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="dabba-wireA" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="340" y2="0"><stop offset="0%" class="arch-wa0"/><stop offset="100%" class="arch-wa1"/></linearGradient>
+          <linearGradient id="dabba-wireB" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="650" y2="0"><stop offset="0%" class="arch-wb0"/><stop offset="100%" class="arch-wb1"/></linearGradient>
+          <linearGradient id="dabba-wireC" gradientUnits="userSpaceOnUse" x1="910" y1="0" x2="1000" y2="0"><stop offset="0%" class="arch-wc0"/><stop offset="100%" class="arch-wc1"/></linearGradient>
+          <linearGradient id="dabba-headLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="arch-hl" stop-opacity="0"/><stop offset="50%" class="arch-hl"/><stop offset="100%" class="arch-hl" stop-opacity="0"/></linearGradient>
+          <filter id="dabba-dotGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect class="arch-bg" width="1220" height="500" rx="14"/>
+        <rect x="160" y="0" width="900" height="2" fill="url(#dabba-headLine)"/>
+        <text class="arch-h" x="145" y="52">CLIENTS</text>
+        <text class="arch-h" x="450" y="52">API LAYER</text>
+        <text class="arch-h" x="780" y="52">CORE ENGINE</text>
+        <text class="arch-h" x="1090" y="52">MODELS · TOOLS · DATA</text>
+        <path id="dabba-p1" class="arch-w" stroke="url(#dabba-wireA)" d="M250 105 C295 105, 295 168, 340 168"/>
+        <path id="dabba-p2" class="arch-w" stroke="url(#dabba-wireA)" d="M250 180 C295 180, 295 168, 340 168"/>
+        <path id="dabba-p3" class="arch-w" stroke="url(#dabba-wireA)" d="M250 255 C295 255, 295 280, 340 280"/>
+        <path id="dabba-p4" class="arch-w" stroke="url(#dabba-wireA)" d="M250 330 C295 330, 295 280, 340 280"/>
+        <path id="dabba-p5" class="arch-w" stroke="url(#dabba-wireA)" d="M250 405 C295 405, 295 392, 340 392"/>
+        <path id="dabba-q1" class="arch-w" stroke="url(#dabba-wireB)" d="M560 168 C605 168, 605 235, 650 235"/>
+        <path id="dabba-q2" class="arch-w" stroke="url(#dabba-wireB)" d="M560 280 C605 280, 605 280, 650 280"/>
+        <path id="dabba-q3" class="arch-w" stroke="url(#dabba-wireB)" d="M560 392 C605 392, 605 325, 650 325"/>
+        <path id="dabba-r1" class="arch-w" stroke="url(#dabba-wireC)" d="M910 225 C955 225, 955 100, 1000 100"/>
+        <path id="dabba-r2" class="arch-w" stroke="url(#dabba-wireC)" d="M910 252 C955 252, 955 185, 1000 185"/>
+        <path id="dabba-r3" class="arch-w" stroke="url(#dabba-wireC)" d="M910 280 C955 280, 955 270, 1000 270"/>
+        <path id="dabba-r4" class="arch-w" stroke="url(#dabba-wireC)" d="M910 308 C955 308, 955 355, 1000 355"/>
+        <path id="dabba-r5" class="arch-w" stroke="url(#dabba-wireC)" d="M910 335 C955 335, 955 440, 1000 440"/>
+        <g>
+          <rect class="arch-n1" x="40" y="80" width="210" height="50" rx="10"/><text class="arch-t" x="145" y="110">🌐 Web App</text>
+          <rect class="arch-n1" x="40" y="155" width="210" height="50" rx="10"/><text class="arch-t" x="145" y="185">🧩 Chrome Extension</text>
+          <rect class="arch-n1" x="40" y="230" width="210" height="50" rx="10"/><text class="arch-t" x="145" y="260">🧑‍💻 VS Code Extension</text>
+          <rect class="arch-n1" x="40" y="305" width="210" height="50" rx="10"/><text class="arch-t" x="145" y="335">⌨️ Terminal TUI</text>
+          <rect class="arch-n1" x="40" y="380" width="210" height="50" rx="10"/><text class="arch-t" x="145" y="410">🔗 API Clients · SDKs</text>
+        </g>
+        <g>
+          <rect class="arch-n2" x="340" y="138" width="220" height="60" rx="10"/><text class="arch-t" x="450" y="164">Chat &amp; Platform API</text><text class="arch-s" x="450" y="183">REST · SSE streaming</text>
+          <rect class="arch-n2" x="340" y="250" width="220" height="60" rx="10"/><text class="arch-t" x="450" y="276">Agent API</text><text class="arch-s" x="450" y="295">Tool calling · Approvals</text>
+          <rect class="arch-n2" x="340" y="362" width="220" height="60" rx="10"/><text class="arch-t" x="450" y="388">OpenAI-compatible /v1</text><text class="arch-s" x="450" y="407">models · chat · embeddings</text>
+          <text class="arch-foot" x="450" y="455">Session auth · Rate limiting · Encrypted keys</text>
+        </g>
+        <rect class="arch-glow" x="650" y="175" width="260" height="210" rx="16" opacity="0.2" filter="url(#dabba-glow)"><animate attributeName="opacity" values="0.10;0.28;0.10" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="650" y="175" width="260" height="210" rx="16" fill="url(#dabba-coreFill)" stroke="url(#dabba-coreBorder)" stroke-width="2"/>
+        <text class="arch-ct" x="780" y="213">🧠 Agent Loop</text>
+        <line class="arch-div" x1="680" y1="228" x2="880" y2="228"/>
+        <text class="arch-cl" x="780" y="256">Planner · Executor · Tool Registry</text>
+        <text class="arch-cl" x="780" y="279">MCP Client · Subagents · Hooks</text>
+        <text class="arch-cl" x="780" y="302">Permissions · Context Manager</text>
+        <text class="arch-ca" x="780" y="334">FastAPI · dabba/agent</text>
+        <text class="arch-ca" x="780" y="352">Projects · Skills · Schedules</text>
+        <circle class="arch-d1" cx="650" cy="280" r="4"/>
+        <circle class="arch-d2" cx="910" cy="280" r="4"/>
+        <circle class="arch-d1" cx="780" cy="372" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <g>
+          <rect class="arch-n4" x="1000" y="75" width="180" height="50" rx="10"/><text class="arch-t" x="1090" y="97">🤖 Provider Gateway</text><text class="arch-s4" x="1090" y="114">43 models · 8 providers</text>
+          <rect class="arch-n4" x="1000" y="160" width="180" height="50" rx="10"/><text class="arch-t" x="1090" y="182">🔌 MCP Connectors</text><text class="arch-s4" x="1090" y="199">File · Shell · Web · SSH</text>
+          <rect class="arch-n4" x="1000" y="245" width="180" height="50" rx="10"/><text class="arch-t" x="1090" y="267">📚 RAG Pipeline</text><text class="arch-s4" x="1090" y="284">Hybrid search · Reranker</text>
+          <rect class="arch-n4" x="1000" y="330" width="180" height="50" rx="10"/><text class="arch-t" x="1090" y="352">📄 Documents</text><text class="arch-s4" x="1090" y="369">PDF · DOCX · XLSX · PPTX</text>
+          <rect class="arch-n4" x="1000" y="415" width="180" height="50" rx="10"/><text class="arch-t" x="1090" y="437">🗄️ Storage</text><text class="arch-s4" x="1090" y="454">SQLite · PostgreSQL</text>
+        </g>
+        <g filter="url(#dabba-dotGlow)">
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#dabba-p1"/></animateMotion></circle>
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.0s" begin="1.6s" repeatCount="indefinite"><mpath href="#dabba-p2"/></animateMotion></circle>
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.6s" begin="1s" repeatCount="indefinite"><mpath href="#dabba-p3"/></animateMotion></circle>
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.3s" begin="2.2s" repeatCount="indefinite"><mpath href="#dabba-p4"/></animateMotion></circle>
+          <circle class="arch-d2" r="3.5"><animateMotion dur="3.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#dabba-p5"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.8s" begin="0.3s" repeatCount="indefinite"><mpath href="#dabba-q1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#dabba-q2"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="3s" begin="2s" repeatCount="indefinite"><mpath href="#dabba-q3"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="3s" begin="0.2s" repeatCount="indefinite"><mpath href="#dabba-r1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.9s" begin="1.8s" repeatCount="indefinite"><mpath href="#dabba-r2"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="2.6s" begin="1.4s" repeatCount="indefinite"><mpath href="#dabba-r3"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="3.1s" begin="0.6s" repeatCount="indefinite"><mpath href="#dabba-r4"/></animateMotion></circle>
+          <circle class="arch-d1" r="3.5"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#dabba-r5"/></animateMotion></circle>
+        </g>
+        <g filter="url(#dabba-dotGlow)">
+          <circle class="arch-d2" cx="295" cy="64" r="3"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d1" cx="605" cy="225" r="3"><animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d2" cx="955" cy="160" r="3"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" begin="0.7s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d1" cx="352" cy="223" r="2.5"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
       <div class="res">43 models from 8 providers in one interface</div>
       <div class="go"><a href="https://ai-x8ud.onrender.com" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/HasheemYodhin/ai" target="_blank" rel="noopener">Source code</a></div>
     </div>
@@ -272,6 +453,56 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
         <li>Runs on a self-managed Kubernetes cluster built with Kubespray and Ansible on AWS EC2.</li>
         <li>Configured with Gateway API, Helm and GitHub Actions pipelines.</li>
       </ul>
+      <svg class="arch" viewBox="0 0 640 360" role="img" aria-label="YSHRMS architecture: React UI and GitHub Actions connect to a Kubernetes cluster with Gateway API and Helm on AWS EC2, serving FastAPI and MongoDB">
+        <defs>
+          <linearGradient id="yshrms-coreBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="arch-cb0"/><stop offset="50%" class="arch-cb1"/><stop offset="100%" class="arch-cb2"/></linearGradient>
+          <linearGradient id="yshrms-coreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="arch-cf0"/><stop offset="100%" class="arch-cf1"/></linearGradient>
+          <filter id="yshrms-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="yshrms-wireA" gradientUnits="userSpaceOnUse" x1="184" y1="0" x2="232" y2="0"><stop offset="0%" class="arch-wa0"/><stop offset="100%" class="arch-wa1"/></linearGradient>
+          <linearGradient id="yshrms-wireB" gradientUnits="userSpaceOnUse" x1="428" y1="0" x2="476" y2="0"><stop offset="0%" class="arch-wc0"/><stop offset="100%" class="arch-wc1"/></linearGradient>
+          <linearGradient id="yshrms-headLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="arch-hl" stop-opacity="0"/><stop offset="50%" class="arch-hl"/><stop offset="100%" class="arch-hl" stop-opacity="0"/></linearGradient>
+          <filter id="yshrms-dotGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect class="arch-bg" width="640" height="360" rx="14"/>
+        <rect x="80" y="0" width="480" height="2" fill="url(#yshrms-headLine)"/>
+        <text class="arch-h" x="104" y="44">CLIENT &amp; CI/CD</text>
+        <text class="arch-h" x="330" y="44">K8S PLATFORM</text>
+        <text class="arch-h" x="546" y="44">APP &amp; DATA</text>
+        <path id="yshrms-p1" class="arch-w" stroke="url(#yshrms-wireA)" d="M184 114 C208 114, 208 154, 232 154"/>
+        <path id="yshrms-p2" class="arch-w" stroke="url(#yshrms-wireA)" d="M184 242 C208 242, 208 206, 232 206"/>
+        <path id="yshrms-r1" class="arch-w" stroke="url(#yshrms-wireB)" d="M428 158 C452 158, 452 124, 476 124"/>
+        <path id="yshrms-r2" class="arch-w" stroke="url(#yshrms-wireB)" d="M428 202 C452 202, 452 234, 476 234"/>
+        <g>
+          <rect class="arch-n1" x="24" y="86" width="160" height="56" rx="10"/><text class="arch-t" x="104" y="110">🌐 React UI</text><text class="arch-s" x="104" y="128">HR web portal</text>
+          <rect class="arch-n1" x="24" y="214" width="160" height="56" rx="10"/><text class="arch-t" x="104" y="238">⚙️ GitHub Actions</text><text class="arch-s" x="104" y="256">CI/CD · Helm deploy</text>
+        </g>
+        <rect class="arch-glow" x="232" y="76" width="196" height="208" rx="16" opacity="0.2" filter="url(#yshrms-glow)"><animate attributeName="opacity" values="0.10;0.28;0.10" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="232" y="76" width="196" height="208" rx="16" fill="url(#yshrms-coreFill)" stroke="url(#yshrms-coreBorder)" stroke-width="2"/>
+        <text class="arch-ct" x="330" y="112">☸️ K8s Cluster</text>
+        <line class="arch-div" x1="254" y1="127" x2="406" y2="127"/>
+        <text class="arch-cl" x="330" y="154">Gateway API Routing</text>
+        <text class="arch-cl" x="330" y="177">Helm Releases</text>
+        <text class="arch-cl" x="330" y="200">Pod Orchestration</text>
+        <text class="arch-ca" x="330" y="232">Kubespray · Ansible</text>
+        <text class="arch-ca" x="330" y="250">AWS EC2 Nodes</text>
+        <circle class="arch-d1" cx="232" cy="180" r="3.5"/>
+        <circle class="arch-d2" cx="428" cy="180" r="3.5"/>
+        <circle class="arch-d1" cx="330" cy="270" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <g>
+          <rect class="arch-n4" x="476" y="96" width="140" height="56" rx="10"/><text class="arch-t" x="546" y="120">⚡ FastAPI</text><text class="arch-s4" x="546" y="138">Backend REST API</text>
+          <rect class="arch-n4" x="476" y="206" width="140" height="56" rx="10"/><text class="arch-t" x="546" y="230">🍃 MongoDB</text><text class="arch-s4" x="546" y="248">Document store</text>
+        </g>
+        <g filter="url(#yshrms-dotGlow)">
+          <circle class="arch-d2" r="3"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#yshrms-p1"/></animateMotion></circle>
+          <circle class="arch-d2" r="3"><animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite"><mpath href="#yshrms-p2"/></animateMotion></circle>
+          <circle class="arch-d1" r="3"><animateMotion dur="2.6s" begin="0.5s" repeatCount="indefinite"><mpath href="#yshrms-r1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3"><animateMotion dur="2.9s" begin="1.6s" repeatCount="indefinite"><mpath href="#yshrms-r2"/></animateMotion></circle>
+        </g>
+        <g filter="url(#yshrms-dotGlow)">
+          <circle class="arch-d2" cx="208" cy="88" r="2.5"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d1" cx="452" cy="264" r="2.5"><animate attributeName="opacity" values="1;0.15;1" dur="2.2s" begin="0.8s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
       <div class="res">88% faster environment setup</div>
       <div class="go"><a href="https://yshrms.pages.dev" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/HasheemHas/yshrm" target="_blank" rel="noopener">Source code</a></div>
     </div>
@@ -281,6 +512,56 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
         <li>Python platform that standardizes PR validation and policy checks across 20+ repositories.</li>
         <li>Automates test coverage checks and AI-assisted reviews.</li>
       </ul>
+      <svg class="arch" viewBox="0 0 640 360" role="img" aria-label="Centralized GitHub PR automation architecture: 20+ repositories and policies feed a Python automation engine outputting coverage checks and AI-assisted PR reviews">
+        <defs>
+          <linearGradient id="prauto-coreBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="arch-cb0"/><stop offset="50%" class="arch-cb1"/><stop offset="100%" class="arch-cb2"/></linearGradient>
+          <linearGradient id="prauto-coreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="arch-cf0"/><stop offset="100%" class="arch-cf1"/></linearGradient>
+          <filter id="prauto-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="prauto-wireA" gradientUnits="userSpaceOnUse" x1="184" y1="0" x2="232" y2="0"><stop offset="0%" class="arch-wa0"/><stop offset="100%" class="arch-wa1"/></linearGradient>
+          <linearGradient id="prauto-wireB" gradientUnits="userSpaceOnUse" x1="428" y1="0" x2="476" y2="0"><stop offset="0%" class="arch-wc0"/><stop offset="100%" class="arch-wc1"/></linearGradient>
+          <linearGradient id="prauto-headLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="arch-hl" stop-opacity="0"/><stop offset="50%" class="arch-hl"/><stop offset="100%" class="arch-hl" stop-opacity="0"/></linearGradient>
+          <filter id="prauto-dotGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect class="arch-bg" width="640" height="360" rx="14"/>
+        <rect x="80" y="0" width="480" height="2" fill="url(#prauto-headLine)"/>
+        <text class="arch-h" x="104" y="44">REPOSITORIES</text>
+        <text class="arch-h" x="330" y="44">PYTHON ENGINE</text>
+        <text class="arch-h" x="546" y="44">PR FEEDBACK</text>
+        <path id="prauto-p1" class="arch-w" stroke="url(#prauto-wireA)" d="M184 114 C208 114, 208 154, 232 154"/>
+        <path id="prauto-p2" class="arch-w" stroke="url(#prauto-wireA)" d="M184 242 C208 242, 208 206, 232 206"/>
+        <path id="prauto-r1" class="arch-w" stroke="url(#prauto-wireB)" d="M428 158 C452 158, 452 124, 476 124"/>
+        <path id="prauto-r2" class="arch-w" stroke="url(#prauto-wireB)" d="M428 202 C452 202, 452 234, 476 234"/>
+        <g>
+          <rect class="arch-n1" x="24" y="86" width="160" height="56" rx="10"/><text class="arch-t" x="104" y="110">📦 20+ Repos</text><text class="arch-s" x="104" y="128">Pull request events</text>
+          <rect class="arch-n1" x="24" y="214" width="160" height="56" rx="10"/><text class="arch-t" x="104" y="238">📋 Policy Rules</text><text class="arch-s" x="104" y="256">Shared standards</text>
+        </g>
+        <rect class="arch-glow" x="232" y="76" width="196" height="208" rx="16" opacity="0.2" filter="url(#prauto-glow)"><animate attributeName="opacity" values="0.10;0.28;0.10" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="232" y="76" width="196" height="208" rx="16" fill="url(#prauto-coreFill)" stroke="url(#prauto-coreBorder)" stroke-width="2"/>
+        <text class="arch-ct" x="330" y="112">🐍 PR Automation</text>
+        <line class="arch-div" x1="254" y1="127" x2="406" y2="127"/>
+        <text class="arch-cl" x="330" y="154">PR Validation</text>
+        <text class="arch-cl" x="330" y="177">Policy Checks</text>
+        <text class="arch-cl" x="330" y="200">Test Coverage</text>
+        <text class="arch-ca" x="330" y="232">AI-Assisted Reviews</text>
+        <text class="arch-ca" x="330" y="250">Centralized Platform</text>
+        <circle class="arch-d1" cx="232" cy="180" r="3.5"/>
+        <circle class="arch-d2" cx="428" cy="180" r="3.5"/>
+        <circle class="arch-d1" cx="330" cy="270" r="3.5"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <g>
+          <rect class="arch-n4" x="476" y="96" width="140" height="56" rx="10"/><text class="arch-t" x="546" y="120">✅ Status Checks</text><text class="arch-s4" x="546" y="138">Coverage &amp; policy</text>
+          <rect class="arch-n4" x="476" y="206" width="140" height="56" rx="10"/><text class="arch-t" x="546" y="230">🤖 AI Review</text><text class="arch-s4" x="546" y="248">PR comments</text>
+        </g>
+        <g filter="url(#prauto-dotGlow)">
+          <circle class="arch-d2" r="3"><animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#prauto-p1"/></animateMotion></circle>
+          <circle class="arch-d2" r="3"><animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#prauto-p2"/></animateMotion></circle>
+          <circle class="arch-d1" r="3"><animateMotion dur="2.5s" begin="0.4s" repeatCount="indefinite"><mpath href="#prauto-r1"/></animateMotion></circle>
+          <circle class="arch-d1" r="3"><animateMotion dur="2.8s" begin="1.5s" repeatCount="indefinite"><mpath href="#prauto-r2"/></animateMotion></circle>
+        </g>
+        <g filter="url(#prauto-dotGlow)">
+          <circle class="arch-d2" cx="208" cy="266" r="2.5"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.5s" repeatCount="indefinite"/></circle>
+          <circle class="arch-d1" cx="452" cy="88" r="2.5"><animate attributeName="opacity" values="1;0.15;1" dur="2.1s" begin="0.9s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
       <div class="res">25% faster code review turnaround</div>
       <div class="go"><a href="https://github.com/HasheemHas/github-pr-automation" target="_blank" rel="noopener">Source code</a></div>
     </div>
