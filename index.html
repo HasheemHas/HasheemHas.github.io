@@ -93,12 +93,15 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .proj:last-child{border-bottom:0;padding-bottom:0}
 .proj h3{font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
 .proj p{color:var(--mute);max-width:64ch}
+.proj ul{padding-left:1.1rem;display:grid;gap:.45rem;color:var(--mute);max-width:64ch}
+.proj li::marker{color:var(--accent)}
 .proj .res{margin-top:.6rem;font-weight:600;color:var(--accent);font-size:.98rem}
 .proj .go{margin-top:.6rem;display:flex;gap:1.3rem;font-weight:600}
 .proj .go a{text-underline-offset:4px}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .pgrid .proj{padding:1.8rem;border:1px solid var(--line);border-radius:18px;background:var(--soft);display:flex;flex-direction:column}
 .pgrid .proj:first-child{grid-column:1/-1}
+.pgrid .proj.wide{grid-column:1/-1}
 .pgrid .proj .go{margin-top:auto;padding-top:.8rem}
 @media(max-width:800px){.pgrid{grid-template-columns:1fr}}
 .flow{width:100%;height:auto;margin:1rem 0 .2rem;display:block}
@@ -154,7 +157,6 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
     <a class="brand" href="#top">Hasheem M.</a>
     <nav class="links" aria-label="Primary">
       <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-      <a class="btn main sm" href="https://drive.google.com/file/d/1lXmZJqjZfLNjiPQcg2SNOJpxT5vk8JY6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
@@ -171,8 +173,6 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
       </div>
     </div>
     <div class="cta">
-      <a class="btn main" href="https://drive.google.com/file/d/1hIa1IaLtY80LpH3GOoah-3V9UPqbwtDJ/view?usp=drive_link" target="_blank" rel="noopener">View resume</a>
-      <a class="btn" href="https://drive.google.com/file/d/1hIa1IaLtY80LpH3GOoah-3V9UPqbwtDJ/view?usp=drive_link" rel="noopener">Download PDF</a>
       <a class="btn" href="mailto:hasheem0034@gmail.com">Email me</a>
     </div>
     <div class="social">
@@ -239,7 +239,11 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
     <div class="pgrid">
     <div class="proj">
       <h3>AIOps alert intelligence</h3>
-      <p>When an alert fires, a RAG pipeline pulls runbooks and past incidents, Vertex AI writes a summary, and the on-call engineer reads it in Slack.</p>
+      <ul>
+        <li>Watches GKE and Cloud SQL alerts through Alertmanager.</li>
+        <li>Pulls matching runbooks and past incidents via a RAG pipeline.</li>
+        <li>Summarizes root cause with Vertex AI and posts it to the on-call Slack channel.</li>
+      </ul>
       <svg class="flow" viewBox="0 0 720 100" role="img" aria-label="Alertmanager to RAG context to Vertex AI to Slack">
         <defs><marker id="h" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8z"/></marker></defs>
         <rect class="n" x="4" y="15" width="150" height="70" rx="10"/><text class="nt" x="79" y="47" text-anchor="middle">Alertmanager</text><text class="ns" x="79" y="65" text-anchor="middle">GKE, Cloud SQL alerts</text>
@@ -250,15 +254,33 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
       </svg>
       <div class="res">40% less incident investigation time</div>
     </div>
+    <div class="proj wide">
+      <h3>Dabba AI, a self-hosted multi-model AI workspace</h3>
+      <ul>
+        <li>Brings 43 large language models from 8 providers (OpenAI, Anthropic, Google Gemini, NVIDIA and others) into one chat interface.</li>
+        <li>FastAPI backend with an OpenAI-compatible REST API, SSE streaming and encrypted API key storage.</li>
+        <li>Agent runtime built on the Model Context Protocol and a RAG pipeline with hybrid search over uploaded documents.</li>
+        <li>Deployed with Docker, Helm/Kubernetes and Render, with GitHub Actions CI/CD running pytest, Playwright, CodeQL and Trivy.</li>
+      </ul>
+      <div class="res">43 models from 8 providers in one interface</div>
+      <div class="go"><a href="https://ai-x8ud.onrender.com" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/HasheemYodhin/ai" target="_blank" rel="noopener">Source code</a></div>
+    </div>
     <div class="proj">
       <h3>YSHRMS, an HR management system</h3>
-      <p>A full-stack app on React, FastAPI and MongoDB. It runs on a self-managed Kubernetes cluster built with Kubespray and Ansible on AWS EC2, with Gateway API, Helm and GitHub Actions pipelines.</p>
+      <ul>
+        <li>Full-stack app built with React, FastAPI and MongoDB.</li>
+        <li>Runs on a self-managed Kubernetes cluster built with Kubespray and Ansible on AWS EC2.</li>
+        <li>Configured with Gateway API, Helm and GitHub Actions pipelines.</li>
+      </ul>
       <div class="res">88% faster environment setup</div>
       <div class="go"><a href="https://yshrms.pages.dev" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/HasheemHas/yshrm" target="_blank" rel="noopener">Source code</a></div>
     </div>
     <div class="proj">
       <h3>Centralized GitHub PR automation</h3>
-      <p>A Python platform that standardizes PR validation, policy checks, test coverage and AI-assisted reviews across 20+ repositories.</p>
+      <ul>
+        <li>Python platform that standardizes PR validation and policy checks across 20+ repositories.</li>
+        <li>Automates test coverage checks and AI-assisted reviews.</li>
+      </ul>
       <div class="res">25% faster code review turnaround</div>
       <div class="go"><a href="https://github.com/HasheemHas/github-pr-automation" target="_blank" rel="noopener">Source code</a></div>
     </div>
@@ -323,10 +345,6 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 calc(1.4rem + env(safe-
   <div class="wrap">
     <h2>Contact</h2>
     <p class="lead">I’m looking for DevOps, cloud and SRE roles, remote or hybrid. Email is the quickest way to reach me.</p>
-    <div class="cta" style="margin-top:0">
-      <a class="btn main" href="https://drive.google.com/file/d/1lXmZJqjZfLNjiPQcg2SNOJpxT5vk8JY6/view?usp=sharing" target="_blank" rel="noopener">View resume</a>
-      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1lXmZJqjZfLNjiPQcg2SNOJpxT5vk8JY6" rel="noopener">Download PDF</a>
-    </div>
     <div class="rows">
       <a href="mailto:hasheem0034@gmail.com">Email <span>hasheem0034@gmail.com</span></a>
       <a href="tel:+919080173157">Phone <span>+91 90801 73157</span></a>
